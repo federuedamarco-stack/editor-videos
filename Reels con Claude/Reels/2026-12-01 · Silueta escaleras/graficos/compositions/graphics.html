@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /></head><body><template>
+<style>
+@font-face { font-family: "Bebas Neue"; src: url("assets/fonts/bebas-neue-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-800.woff2") format("woff2"); font-weight: 800; }
+#gfx-root { position: absolute; inset: 0; }
+.fx { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#logo { position: absolute; left: 56px; top: 236px; width: 210px; height: auto; filter: drop-shadow(0 2px 8px rgba(18,19,17,.6)); }
+#title { position: absolute; left: 40px; right: 40px; top: 330px; display: flex; flex-direction: column; align-items: center; font-family: "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .01em; text-align: center;
+  text-shadow: 0 0 32px rgba(18,19,17,.8), 0 5px 16px rgba(18,19,17,.75), 0 2px 4px rgba(18,19,17,.75); }
+#title div { -webkit-text-stroke: 6px #121311; paint-order: stroke fill; white-space: nowrap; color: #F6F6F1; font-size: 98px; line-height: .98; }
+#title b { font-weight: 400; color: #BEBD39; }
+#pop { position: absolute; left: 60px; right: 150px; top: 1190px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: "Bebas Neue", sans-serif; text-transform: uppercase; text-align: center;
+  text-shadow: 0 0 30px rgba(18,19,17,.85), 0 5px 16px rgba(18,19,17,.8); }
+#pop div { -webkit-text-stroke: 7px #121311; paint-order: stroke fill; white-space: nowrap; }
+#p1 { color: #F6F6F1; font-size: 90px; line-height: .95; }
+#p2 { color: #BEBD39; font-size: 104px; line-height: .95; }
+#p3 { color: #F6F6F1; font-size: 50px; line-height: 1; font-family: "Figtree", sans-serif; font-weight: 800; letter-spacing: .02em; -webkit-text-stroke: 5px #121311; }
+#p4 { color: #BEBD39; font-size: 48px; line-height: 1; font-family: "Figtree", sans-serif; font-weight: 800; letter-spacing: .02em; -webkit-text-stroke: 5px #121311; }
+</style>
+<div id="gfx-root" data-composition-id="graphics" data-width="1080" data-height="1920" data-duration="5.067">
+  <img id="logo" class="clip" data-start="0" data-duration="5.067" data-track-index="1" src="assets/logos/exomov-logo-blanco.png" alt="ExoMov" />
+  <div id="title" class="clip" data-start="0" data-duration="5.067" data-track-index="2"><div>Solo el <b>1%</b> sabe pausar</div><div>en el momento justo</div></div>
+  <img id="out" class="fx clip" data-start="0" data-duration="1.133" data-track-index="3" src="assets/silueta.png" alt="" />
+  <img id="out2" class="fx clip" data-start="1.3" data-duration="3.767" data-track-index="3" src="assets/silueta.png" alt="" />
+  <img id="hit" class="fx clip" data-start="1.133" data-duration="0.167" data-track-index="4" src="assets/silueta_pausa.png" alt="" />
+  <div id="pop" class="clip" data-start="1.133" data-duration="0.167" data-track-index="5"><div id="p1">¿Quieres probarlo?</div><div id="p2">Exoesqueletos ExoMov</div><div id="p3">Consúltanos por WhatsApp</div><div id="p4">exomov.com</div></div>
+</div>
+<script>const gtl = gsap.timeline({ paused: true });
+gtl.fromTo("#title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+gtl.fromTo("#logo", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.1);
+window.__timelines["graphics"] = gtl;</script></template></body></html>
