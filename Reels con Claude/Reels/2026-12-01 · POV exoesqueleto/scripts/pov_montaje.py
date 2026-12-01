@@ -29,18 +29,14 @@ def pan_clip(src, a, b, keys, out):
 
 P5 = [(0, 1000), (1, 880), (2, 780), (3, 580), (4, 560), (5, 700), (6, 650)]
 P2 = [(0, 1540), (0.8, 1440), (1.6, 1460), (2.2, 1380), (2.8, 1300), (3.4, 1200), (4.2, 1160), (5.0, 940), (5.8, 880)]
-# (archivo, inicio, fin, claves de paneo si es horizontal)
-CL = [("Untitled_5.mp4", 0.0, 6.0, P5), ("Untitled_pequeno.mp4", 0.0, 3.85, None), ("Untitled_2.mp4", 0.4, 6.4, P2),
-      ("Untitled_3_pequeno.mp4", 0.0, 5.3, None), ("Untitled_1_pequeno.mp4", 0.0, 6.5, None), ("Untitled_1_pequeno.mp4", 11.0, 15.3, None)]
+# (archivo, inicio, fin, claves de paneo, velocidad). Sin los clips horizontales; los tres que quedan van al 85 % (cámara lenta suave)
+SP = 0.85
+CL = [("Untitled_pequeno.mp4", 0.0, 3.85, None, SP), ("Untitled_3_pequeno.mp4", 0.0, 5.34, None, SP), ("Untitled_1_pequeno.mp4", 0.0, 15.35, None, SP)]
 inp, fc, durs = [], [], []
-for i, (f, a, b, pk) in enumerate(CL):
-    d = b - a; durs.append(d)
-    if pk:
-        pc = f"{W}/piezas/pan{i}.mp4"; pan_clip(f"{SRC}/{f}", a, b, pk, pc)
-        inp += ["-i", pc]; fc.append(f"[{len(inp)//2 - 1}:v]fps={F},setsar=1,format=yuv420p[v{i}]")
-    else:
-        inp += ["-i", f"{SRC}/{f}"]
-        fc.append(f"[{len(inp)//2 - 1}:v]trim={a}:{b},setpts=PTS-STARTPTS,fps={F},scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[v{i}]")
+for i, (f, a, b, pk, sp) in enumerate(CL):
+    d = (b - a) / sp; durs.append(d)
+    inp += ["-i", f"{SRC}/{f}"]
+    fc.append(f"[{len(inp)//2 - 1}:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{sp},minterpolate=fps={F}:mi_mode=blend,fps={F},scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[v{i}]")
 cur, tot = "v0", durs[0]
 for i in range(1, len(CL)):
     fc.append(f"[{cur}][v{i}]xfade=transition=fade:duration={XF}:offset={tot - XF:.3f}[x{i}]")
@@ -49,5 +45,5 @@ out = f"{W}/base.mp4"
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), "-map", f"[{cur}]", "-an", "-r", str(F),
                 "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", out], check=True)
 d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], capture_output=True, text=True).stdout)
-json.dump({"duracion": round(d, 3), "fps": F, "fundido": XF, "clips": [dict(f=f, a=a, b=b) for f, a, b, _ in CL]}, open(f"{W}/montaje.json", "w"), indent=1)
+json.dump({"duracion": round(d, 3), "fps": F, "fundido": XF, "clips": [dict(f=f, a=a, b=b, velocidad=sp) for f, a, b, _, sp in CL]}, open(f"{W}/montaje.json", "w"), indent=1)
 print(f"base.mp4 · {d:.2f} s · {len(CL)} planos · sin sonido")
