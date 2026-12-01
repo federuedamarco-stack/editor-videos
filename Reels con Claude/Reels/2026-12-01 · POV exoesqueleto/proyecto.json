@@ -1,0 +1,9 @@
+{
+  "tema": "POV: te compraste el exoesqueleto",
+  "formato": "edit lento en primera persona, 1080x1920, 30 fps, unos 29 s, fundidos de 0,6 s",
+  "titulo": "«POV: te compraste el exoesqueleto» en Bebas Neue (blanco y lima) durante todo el vídeo",
+  "sonido": "sin música y sin sonido de los clips (se añade música dentro de Instagram)",
+  "musica_preparada": ["pov_musica_30s.mp3 (roots rock cálido, 86 bpm)", "pov_musica_indie.mp3 (indie rock brillante, 120 bpm)"],
+  "clips": ["Untitled_5 (horizontal, recorte que sigue a la persona)", "Untitled_pequeno", "Untitled_2 (horizontal, recorte que sigue a la persona)", "Untitled_3_pequeno", "Untitled_1_pequeno (dos tramos)"],
+  "estado": "render final sin música"
+}

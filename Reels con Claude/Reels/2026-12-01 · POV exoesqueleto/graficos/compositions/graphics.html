@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /></head><body><template>
+<style>
+@font-face { font-family: "Bebas Neue"; src: url("assets/fonts/bebas-neue-400.woff2") format("woff2"); font-weight: 400; }
+#gfx-root { position: absolute; inset: 0; }
+#title { position: absolute; left: 40px; right: 40px; top: 250px; display: flex; flex-direction: column; align-items: center; font-family: "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .01em;
+  text-shadow: 0 0 36px rgba(18,19,17,.85), 0 6px 20px rgba(18,19,17,.8), 0 3px 6px rgba(18,19,17,.8); }
+#t1, #t2 { -webkit-text-stroke: 7px #121311; paint-order: stroke fill; }
+#t1 { font-size: 104px; line-height: .95; color: #F6F6F1; white-space: nowrap; }
+#t2 { font-size: 186px; line-height: .9; color: #BEBD39; white-space: nowrap; }
+</style>
+<div id="gfx-root" data-composition-id="graphics" data-width="1080" data-height="1920" data-duration="28.967">
+  <div id="title" class="clip" data-start="0" data-duration="28.967" data-track-index="1"><div id="t1">POV: te compraste el</div><div id="t2">exoesqueleto</div></div>
+</div>
+<script>const gtl = gsap.timeline({ paused: true });
+gtl.fromTo("#t1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1, ease: "power2.out" }, 0.3);
+gtl.fromTo("#t2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1, ease: "power2.out" }, 0.7);
+window.__timelines["graphics"] = gtl;</script></template></body></html>
