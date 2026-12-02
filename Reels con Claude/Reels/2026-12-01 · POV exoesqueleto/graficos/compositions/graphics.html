@@ -6,8 +6,8 @@
 #gfx-root { position: absolute; inset: 0; }
 #title { position: absolute; left: 40px; right: 40px; top: 250px; display: flex; flex-direction: column; align-items: center; font-family: "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .01em;
   text-shadow: 0 0 36px rgba(18,19,17,.85), 0 6px 20px rgba(18,19,17,.8), 0 3px 6px rgba(18,19,17,.8); }
-#t1, #t2 { -webkit-text-stroke: 7px #121311; paint-order: stroke fill; }
-#t1 { font-size: 104px; line-height: .95; color: #F6F6F1; white-space: nowrap; }
+#t1, #t2, #t3 { -webkit-text-stroke: 7px #121311; paint-order: stroke fill; }
+#t1, #t3 { font-size: 104px; line-height: .95; color: #F6F6F1; white-space: nowrap; }
 #t2 { font-size: 186px; line-height: .9; color: #BEBD39; white-space: nowrap; }
 #endcard { position: absolute; inset: 0; background: #121311; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding-bottom: 120px; }
 #end-logo { width: 640px; height: auto; }
@@ -15,12 +15,13 @@
 #end-web { font-family: "Figtree", sans-serif; font-weight: 700; font-size: 44px; color: #BEBD39; letter-spacing: .01em; }
 </style>
 <div id="gfx-root" data-composition-id="graphics" data-width="1080" data-height="1920" data-duration="30.133333">
-  <div id="title" class="clip" data-start="0" data-duration="27.633" data-track-index="1"><div id="t1">POV: te compraste el</div><div id="t2">exoesqueleto</div></div>
+  <div id="title" class="clip" data-start="0" data-duration="27.633" data-track-index="1"><div id="t1">POV: les regalaste un</div><div id="t2">exoesqueleto</div><div id="t3">por navidad</div></div>
   <div id="endcard" class="clip" data-start="27.633" data-duration="2.5" data-track-index="2"><img id="end-logo" src="assets/logos/exomov-logo-blanco.png" alt="ExoMov" /><div id="end-claim">Libertad de movimiento</div><div id="end-web">exomov.com</div></div>
 </div>
 <script>const gtl = gsap.timeline({ paused: true });
 gtl.fromTo("#t1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1, ease: "power2.out" }, 0.3);
 gtl.fromTo("#t2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1, ease: "power2.out" }, 0.7);
+gtl.fromTo("#t3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1, ease: "power2.out" }, 1.1);
 gtl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 27.633);
 gtl.fromTo("#end-logo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 27.633 + 0.15);
 gtl.fromTo("#end-claim", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 27.633 + 0.4);
