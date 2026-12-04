@@ -104,17 +104,23 @@ add('<div id="hook" class="clip" data-start="0.150" data-duration="3.600" data-t
 CARDS = []
 def C(id_, t0, t1, inner, cls="card", top=230):
     h, js = card(id_, t0, t1, top, inner, cls); add(h, js); CARDS.append(t0)
-C("c-peso", 8.20, 10.40, '<div class="step">Peso</div><div class="title">1,8 kg</div><div class="sub">con 1 batería · 2,1 kg con 2</div>')
-C("c-modos", 32.95, 35.00, '<div class="step">4 modos</div><div class="title">Elige tu ritmo</div><div class="pills"><span class="pill">Estándar</span><span class="pill">Deporte</span><span class="pill">Escalada</span><span class="pill">Fitness</span></div>')
 C("c-bat", 35.20, 39.00, '<div class="step">Batería</div><div class="title">51,8 Wh</div><div class="sub">Intercambiable en caliente<br>Carga completa en 1,5 h</div>')
 C("c-aut", 39.30, 43.30, '<div class="step">Autonomía</div><div class="title">≈2 h</div><div class="sub">caminando · ≈12.000 pasos<br>≈4 h con 2 baterías</div>', "card lime")
+C("c-peso", 43.70, 46.70, '<div class="step">Peso</div><div class="title">1,8 kg</div><div class="sub">con 1 batería · 2,1 kg con 2</div>')
+C("c-modos", 52.20, 55.60, '<div class="step">4 modos</div><div class="title">Elige tu ritmo</div><div class="pills"><span class="pill">Estándar</span><span class="pill">Deporte</span><span class="pill">Escalada</span><span class="pill">Fitness</span></div>')
 C("c-vel", 47.60, 51.80, '<div class="step">Velocidad</div><div class="title">15 km/h</div><div class="sub">máx. en modo Deporte</div>')
 
 def tag(id_, t0, t1, top, txt):
     add(f'<div id="{id_}" class="tagrow clip" data-start="{f3(t0)}" data-duration="{f3(t1 - t0)}" data-track-index="1" style="top:{top}px"><span class="tag"><i class="dot"></i>{txt}</span></div>',
         [f'gtl.fromTo("#{id_} .tag", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }}, {f3(t0)});',
          f'gtl.to("#{id_} .tag", {{ opacity: 0, duration: 0.18, ease: "power2.in" }}, {f3(t1 - 0.18)});'])
-tag("t-acc", 43.70, 47.00, 260, "En acción")
+tag("t-cad", 8.30, 10.40, 260, "Exoesqueleto de cadera")
+tag("t-mot", 10.70, 13.00, 260, "Motores hacia delante")
+tag("t-esp", 13.30, 15.80, 260, "Cierre en la espalda")
+tag("t-rod", 15.95, 17.10, 260, "Cierre en las rodillas")
+tag("t-enc", 25.10, 26.95, 260, "Botón de encendido")
+tag("t-play", 28.30, 29.85, 260, "Botón de play")
+tag("t-pot", 30.80, 32.95, 260, "Ajuste de potencia")
 json.dump({"cards": CARDS}, open(f"{T}/cards.json", "w"))
 
 # cierre (2 s)
