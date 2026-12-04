@@ -7,7 +7,8 @@ UP = "/mnt/user-data/uploads"; UR = "/root/.claude/uploads/d01835c0-842d-5f46-b6
 SRC = {"9619": f"{UR}/a738d323-IMG_9619.MOV", "9620": f"{UP}/60c11ee1-d956-493a-a9f0-b2d1d50cc482/IMG_9620.MOV",
        "9621": f"{UP}/649f6295-8560-48d0-8589-35aea14a20c7/IMG_9621.MOV", "9649": f"{UP}/a8d02ca7-82a9-4c14-8640-3fd391df1a6c/IMG_9649.MOV",
        "9650": f"{UR}/421ef8d2-IMG_9650.MOV", "9651": f"{UR}/1f8ec377-IMG_9651.MOV", "9652": f"{UR}/108cecd8-IMG_9652.MOV",
-       "9653": f"{UR}/24798504-IMG_9653.MOV", "9654": f"{UR}/63a21eac-IMG_9654.MOV"}
+       "9653": f"{UR}/24798504-IMG_9653.MOV",
+       "8633": "/tmp/claude-0/-home-user-editor-videos/d01835c0-842d-5f46-b60e-65aa20332005/scratchpad/nuevos/n8633.mp4", "8636": "/tmp/claude-0/-home-user-editor-videos/d01835c0-842d-5f46-b60e-65aa20332005/scratchpad/nuevos/n8636.mp4", "8637": "/mnt/user-data/uploads/a02946e8-583f-4e1e-bf7d-72338f47dd5d/IMG_8637.MOV", "9654": f"{UR}/63a21eac-IMG_9654.MOV"}
 P = "/home/user/editor-videos/Reels con Claude/Reels/2026-12-04 · VIGX Pi Plus"
 W = P + "/trabajo"
 FPS, DUR, END_AT = 30, 60.0, 57.5
@@ -27,7 +28,7 @@ SCENES = [
     ("pausa", 34.5, [("9621", 53.2, None, 1)]),
     ("bateria y autonomia", 43.5, [("9649", 20.0, 1.3, 1), ("9652", 8.0, 1.6, 1), ("9620", 14.0, 1.2, 1), ("9649", 6.0, 1.5, 1),
                                    ("9650", 0.0, 1.5, 1), ("9649", 3.0, None, 1)]),
-    ("en accion", END_AT, [("9654", 0.2, 4.24, SP), ("9652", 9.2, 5.88, SP), ("9653", 0.0, 1.76, SP), ("9621", 60.5, None, 1)]),
+    ("en accion", END_AT, [("8633", 1.0, 3.0, 1), ("8636", 0.5, 4.0, 1), ("9654", 0.2, 3.0, SP), ("8637", 23.0, 2.5, 1), ("9621", 60.5, None, 1)]),
 ]
 # voz (9621): (inicio en el reel, entrada, salida) en el audio original
 VOZ = [(0.35, 0.78, 3.12), (8.00, 3.34, 5.74), (10.55, 6.02, 8.52), (13.10, 8.98, 12.16),
