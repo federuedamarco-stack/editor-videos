@@ -119,7 +119,7 @@ json.dump({"cards": CARDS}, open(f"{T}/cards.json", "w"))
 
 # cierre (2 s)
 add(f'<div id="endcard" class="clip" data-start="{f3(END_AT - 0.08)}" data-duration="{f3(DUR - END_AT + 0.08)}" data-track-index="2">'
-    '<img id="end-logo" src="assets/logos/exomov-logo-blanco.png" alt="ExoMov" />'
+    '<img id="end-logo" src="assets/logos/exomov-logo-blanco-gorro-navidad.png" alt="ExoMov" />'
     '<div id="end-claim">Libertad de movimiento</div><div id="end-web">exomov.com</div></div>',
     [f'gtl.fromTo("#endcard", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25, ease: "power2.out" }}, {f3(END_AT - 0.08)});',
      f'gtl.fromTo("#end-logo", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.4, {ENTER} }}, {f3(END_AT)});',
@@ -163,7 +163,7 @@ graphics = f"""<!doctype html>
         #six-n {{ font-size: 420px; line-height: .8; color: {LIME}; }}
         #six-t {{ font-size: 110px; line-height: .9; color: {PAPER}; }}
         #endcard {{ position: absolute; inset: 0; background: {INK}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding-bottom: 120px; }}
-        #end-logo {{ width: 640px; height: auto; }}
+        #end-logo {{ width: 640px; height: auto; margin-top: -56px; }}
         #end-claim {{ max-width: 700px; font-family: "Bebas Neue", sans-serif; font-size: 112px; line-height: .95; letter-spacing: .01em; text-transform: uppercase; color: {PAPER}; text-align: center; }}
         #end-web {{ font-weight: 700; font-size: 44px; color: {LIME}; letter-spacing: .01em; }}
       </style>
@@ -181,7 +181,7 @@ graphics = f"""<!doctype html>
 """
 
 # ---------------------------------------------------------------- raíz + zooms (origen en la cara)
-Z = [(0.00, 1.05, 1.00, 0.70, "power3.out"), (8.00, 1.00, 1.04, 2.50, "sine.inOut"), (10.50, 1.00, 1.00, 0.01, "none")]
+Z = [(0.00, 1.05, 1.00, 0.70, "power3.out"), (8.00, 1.00, 1.04, 2.50, "sine.inOut"), (10.50, 1.00, 1.00, 0.01, "none"), (15.30, 1.00, 1.12, 0.55, "power2.in"), (15.86, 1.00, 1.00, 0.01, "none")]
 zjs = "\n      ".join(f'tl.fromTo("#zoom", {{ scale: {a} }}, {{ scale: {b}, duration: {d}, ease: "{e}", immediateRender: {"true" if i == 0 else "false"} }}, {t});' for i, (t, a, b, d, e) in enumerate(Z))
 index = f"""<!doctype html>
 <html lang="es" data-resolution="portrait">
