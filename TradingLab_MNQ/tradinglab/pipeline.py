@@ -128,9 +128,13 @@ def recorrido(fuente="auto", salida: Path | None = None, cfg=None, log=print, ex
     salida.mkdir(parents=True, exist_ok=True)
     dat = cargar(fuente, log)
     log(f"Datos: {dat.info['filas']} velas, {dat.info['sesiones']} sesiones, {dat.info['primera_vela_utc']} -> {dat.info['ultima_vela_utc']}")
+    from . import experimentos as X
+    part = X.Particion(dat.dias, X.universo_de(dat.info, dat.dias))
+    dias_inv = part.investigacion  # el periodo final queda fuera de TODO el recorrido
+    log(f"Periodos: {part.rangos()}")
     resultados = {}
     for nombre in E.CATALOGO:
-        resultados[nombre] = evaluar(E.crear(nombre), dat.dias, cfg)
+        resultados[nombre] = evaluar(E.crear(nombre), dias_inv, cfg)
         m = resultados[nombre]["metricas"]
         ok = (resultados[nombre]["espejo"]["estado"] == "OK").sum()
         log(f"  {nombre:16s} ops={m['operaciones']:3d} pnl={m['pnl_neto']:9.2f} espejo OK {ok}/{len(resultados[nombre]['espejo'])}")
@@ -156,12 +160,14 @@ def recorrido(fuente="auto", salida: Path | None = None, cfg=None, log=print, ex
                       "ambiguas_%": m["ambiguas_pct"], "espejo": f"{(ev['espejo']['estado'] == 'OK').sum()}/{len(ev['espejo'])}",
                       "pnl_inversa": mi["operaciones"] and mi["pnl_neto"], "fiabilidad": m["fiabilidad"]})
     tabla_res = pd.DataFrame(filas)
-    eje, series = curvas_diarias(resultados, [d.fecha for d in dat.dias])
+    eje, series = curvas_diarias(resultados, [d.fecha for d in dias_inv])
     original = resultados["pivotes"]
     secciones = [
-        ("Datos utilizados", seccion_datos(dat)),
+        ("Datos utilizados", seccion_datos(dat) + "<h3>Periodos</h3>" + INF.tabla(pd.DataFrame([part.rangos()])) +
+         "<p>Todo este informe usa sólo desarrollo + validación. El periodo final está bloqueado: sólo se evalúa con "
+         "<code>python -m tradinglab evaluar-final --confirmo</code> y cada acceso queda registrado.</p>"),
         ("Resumen de estrategias (mismo motor, mismos costes)",
-         INF.tiles([("sesiones", dat.info["sesiones"]), ("operaciones totales", len(todas)),
+         INF.tiles([("sesiones analizadas", len(dias_inv)), ("operaciones totales", len(todas)),
                     ("fallos del espejo contable", fallos_espejo),
                     ("comisión por lado", f"{cfg.costes.comision_lado} USD"), ("deslizamiento stop/mercado", f"{cfg.costes.slippage_ticks_stop} tick")]) +
          INF.grafico_lineas(eje, series) + INF.tabla(tabla_res) +
@@ -173,7 +179,7 @@ def recorrido(fuente="auto", salida: Path | None = None, cfg=None, log=print, ex
          "<h3>Espejo contable (recalculado sólo desde el libro de ejecuciones)</h3>" + INF.tabla(original["espejo"])),
         ("Inversa ejecutable frente al espejo", _seccion_inversa(resultados)),
     ]
-    out = {"datos": dat, "resultados": resultados, "secciones": secciones, "salida": salida, "ruta_ops": ruta_ops,
+    out = {"datos": dat, "particion": part, "resultados": resultados, "secciones": secciones, "salida": salida, "ruta_ops": ruta_ops,
            "fallos_espejo": fallos_espejo, "cfg": cfg}
     if extras:
         try:
@@ -181,7 +187,7 @@ def recorrido(fuente="auto", salida: Path | None = None, cfg=None, log=print, ex
         except ImportError:
             avanzado = None
         if avanzado is not None:
-            secciones.extend(avanzado.secciones_extra(dat, resultados, cfg, salida, log))
+            secciones.extend(avanzado.secciones_extra(dat, resultados, cfg, salida, log, part, dias_inv))
     ruta_html = salida / "informe.html"
     INF.guardar(ruta_html, INF.documento("TradingLab MNQ — informe de investigación", dat.es_demo, secciones,
                                          f"Fuente: {dat.fuente}. Generado con reglas de ejecución idénticas para todas las estrategias."))

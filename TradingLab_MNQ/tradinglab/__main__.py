@@ -75,6 +75,9 @@ def main(argv=None) -> int:
             return 0 if ok else 1
         return 0
     except Exception as e:
+        if type(e).__name__ == "PeriodoBloqueado":
+            print("\nAVISO: " + str(e))
+            return 2
         DIR_SALIDAS.mkdir(parents=True, exist_ok=True)
         log = DIR_SALIDAS / "ultimo_error.log"
         log.write_text(traceback.format_exc(), encoding="utf-8")

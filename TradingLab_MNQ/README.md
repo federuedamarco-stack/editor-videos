@@ -76,6 +76,10 @@ concentran las pérdidas, formula una hipótesis, prueba un único filtro, mide 
 valida en otro periodo y lo conserva o descarta. Todo (también los intentos fallidos) queda en `experimentos/registro.jsonl`.
 El periodo final sólo se evalúa con `evaluar-final --confirmo` y cada acceso queda registrado.
 
+**Aviso de calibración.** En los datos sintéticos (ruido sin ninguna ventaja) el ciclo conservó 5 de 23 cambios: con pocas
+sesiones la validación deja pasar casualidades. Por eso ninguna conclusión de rentabilidad vale sin el histórico largo,
+walk-forward estable y la evaluación única del periodo final.
+
 **Fondeo.** Simulador genérico de cuenta de evaluación (objetivo, pérdida diaria máxima, drawdown final dinámico) por
 remuestreo de días.
 
