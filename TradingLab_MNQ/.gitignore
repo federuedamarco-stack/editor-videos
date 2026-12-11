@@ -1,0 +1,5 @@
+salidas/
+.venv/
+datos/almacen/
+experimentos/
+__pycache__/

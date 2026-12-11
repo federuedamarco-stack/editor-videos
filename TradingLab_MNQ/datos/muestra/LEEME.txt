@@ -1,0 +1,5 @@
+Muestras incluidas:
+  cme.mnq.bars.1m.2026-11.parquet  -> MNQ 1 minuto, 1-27 nov 2026, UTC, serie continua sin columna de contrato
+  cme.mnq.bars.1D.2026.parquet     -> MNQ diario 2026 (236 sesiones), usado para el estudio de sesgo diario
+Si faltan, la demo usa datos sinteticos (marcados como DEMOSTRACION).
+Para intentar descargar la muestra publica: python -m tradinglab descargar

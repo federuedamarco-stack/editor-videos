@@ -1,0 +1,10 @@
+Deja aqui tus archivos de MNQ de 1 minuto (CSV o Parquet), por ano o por vencimiento,
+desde mayo de 2019 hasta la ultima vela disponible. Luego elige la opcion 3 del menu
+(o ejecuta: python -m tradinglab importar).
+
+Columnas reconocidas (mayusculas/minusculas da igual):
+  hora:     ts, timestamp, datetime, time, date+time
+  precios:  open, high, low, close   volumen: volume
+  contrato: symbol, contract, contrato, instrument, ticker  (opcional pero MUY recomendable)
+Si la hora no trae zona horaria se asume UTC; cambiala con --zona America/Chicago.
+La importacion es reanudable: si se corta, vuelve a lanzarla y seguira donde iba.
