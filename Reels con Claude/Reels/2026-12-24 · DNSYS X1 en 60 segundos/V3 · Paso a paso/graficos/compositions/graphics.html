@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+@font-face { font-family: "Bebas Neue"; src: url("assets/fonts/bebas-neue-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-800.woff2") format("woff2"); font-weight: 800; }
+
+        #gfx-root { position: absolute; inset: 0; font-family: "Figtree", sans-serif; }
+        #gfx-root i, #gfx-root em { font-style: normal; }
+        #gfx-root .hook { position: absolute; left: 80px; right: 80px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: "Bebas Neue", sans-serif; text-transform: uppercase; }
+        #gfx-root .hook.left { align-items: flex-start; }
+        #gfx-root .hook.right { align-items: flex-end; right: 136px; }
+        #gfx-root .hook.duo { flex-direction: row; align-items: stretch; right: 100px; }
+        #gfx-root .hk { background: #BEBD39; color: #121311; font-size: 214px; line-height: .86; letter-spacing: .005em; padding: 20px 34px 4px; border-radius: 22px; white-space: nowrap; }
+        #gfx-root .hk.v1 { font-size: 168px; padding: 18px 30px 2px; }
+        #gfx-root .hk.one { font-size: 156px; padding: 18px 26px 0; }
+        #gfx-root .hks { background: rgba(18,19,17,.9); border: 2px solid #3A3B35; color: #F6F6F1; font-size: 76px; line-height: .92; letter-spacing: .01em; padding: 16px 26px 6px; border-radius: 20px; white-space: nowrap; }
+        #gfx-root .hk.mid { font-size: 190px; }
+        #gfx-root .hks.three { font-size: 72px; padding: 16px 28px 6px; }
+        #gfx-root .hks.pair { font-size: 72px; padding: 14px 22px 0; }
+        #gfx-root .row0 { position: absolute; left: 80px; right: 150px; display: flex; justify-content: center; }
+        #gfx-root .pill { display: inline-flex; align-items: center; gap: 18px; height: 78px; padding: 0 34px; border-radius: 999px; background: rgba(18,19,17,.9); border: 2px solid #3A3B35; color: #F6F6F1; font-weight: 800; font-size: 38px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+        #gfx-root .num { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #F6F6F1; color: #121311; font-weight: 800; font-size: 34px; letter-spacing: 0; }
+        #gfx-root .pill .num { margin-left: -18px; }
+        #gfx-root .card { position: absolute; left: 84px; right: 150px; padding: 32px 36px; border-radius: 28px; background: rgba(18,19,17,.9); border: 2px solid #3A3B35; color: #F6F6F1; }
+        #gfx-root .card.lime { background: #BEBD39; border-color: #828120; color: #121311; }
+        #gfx-root .step { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 32px; line-height: 1.05; letter-spacing: .05em; text-transform: uppercase; color: #A9A99E; }
+        #gfx-root .step .num { width: 46px; height: 46px; font-size: 30px; }
+        #gfx-root .lime .step { color: #2C2B0E; }
+        #gfx-root .title { font-family: "Bebas Neue", sans-serif; font-size: 116px; line-height: .92; letter-spacing: .01em; text-transform: uppercase; margin-top: 14px; white-space: nowrap; }
+        #gfx-root .chip { display: inline-block; background: #BEBD39; color: #121311; border-radius: 16px; padding: 10px 20px 0; margin-left: 6px; }
+        #gfx-root .sub { font-weight: 800; font-size: 40px; line-height: 1.15; margin-top: 6px; }
+        #gfx-root .row { position: relative; display: flex; align-items: center; height: 66px; margin-top: 8px; padding: 0 22px; font-size: 42px; border-radius: 16px; }
+        #gfx-root .row b { position: relative; font-weight: 800; }
+        #gfx-root .row em { position: relative; margin-left: auto; font-weight: 700; font-size: 38px; }
+        #gfx-root .hl { position: absolute; inset: 0; background: #BEBD39; border-radius: 16px; }
+        #gfx-root .ico { position: relative; display: inline-flex; align-items: center; gap: 10px; width: 92px; }
+        #gfx-root .ico .bar { display: block; width: 64px; height: 22px; border-radius: 999px; background: #F6F6F1; }
+        #gfx-root .ico .dot { display: block; width: 22px; height: 22px; border-radius: 999px; background: #F6F6F1; }
+        #gfx-root .cells { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+        #gfx-root .cell { position: relative; height: 210px; border-radius: 20px; background: #262723; overflow: hidden; }
+        #gfx-root .cell .hl { border-radius: 20px; }
+        #gfx-root .sym { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font-weight: 800; font-size: 124px; line-height: .92; }
+        #gfx-root .ct { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-size: 34px; line-height: 1.12; }
+        #gfx-root .ct b { display: block; font-weight: 800; }
+        #gfx-root .ct em { display: block; font-weight: 700; font-size: 30px; }
+        #gfx-root .end { position: absolute; inset: 0; background: #121311; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding-bottom: 120px; }
+        #end-logo { width: 640px; height: auto; margin-top: -56px; }
+        #end-claim { max-width: 700px; font-family: "Bebas Neue", sans-serif; font-size: 112px; line-height: .95; letter-spacing: .01em; text-transform: uppercase; color: #F6F6F1; text-align: center; }
+        #end-web { font-weight: 700; font-size: 44px; color: #BEBD39; letter-spacing: .01em; }
+      </style>
+      <div id="gfx-root" data-composition-id="graphics" data-width="1080" data-height="1920" data-duration="60.0">
+        <div id="hook" class="hook duo clip" data-start="0.000" data-duration="2.930" data-track-index="1" style="top:250px"><div id="hk0" class="hk one">Así se pone</div><div id="hks" class="hks pair">DNSYS X1<br>en 60 s</div></div>
+<div id="s1" class="row0 clip" data-start="3.050" data-duration="3.560" data-track-index="1" style="top:268px;left:330px;right:140px"><span class="pill"><i class="num">1</i>La caja</span></div>
+<div id="s2" class="row0 clip" data-start="6.740" data-duration="7.460" data-track-index="1" style="top:268px;left:80px;right:150px"><span class="pill"><i class="num">2</i>Cadera</span></div>
+<div id="s3" class="row0 clip" data-start="14.280" data-duration="1.950" data-track-index="1" style="top:268px;left:80px;right:150px"><span class="pill"><i class="num">3</i>Rodillas</span></div>
+<div id="c-bot" class="card clip" data-start="20.660" data-duration="7.530" data-track-index="1" style="top:250px"><div class="step"><i class="num">4</i>Encender · un solo botón</div><div class="row" id="r0"><div class="hl" id="h0"></div><span class="ico"><i class="bar"></i></span><b>Pulsación larga</b><em>enciende y apaga</em></div><div class="row" id="r1"><div class="hl" id="h1"></div><span class="ico"><i class="dot"></i><i class="dot"></i></span><b>Doble clic</b><em>play</em></div><div class="row" id="r2"><div class="hl" id="h2"></div><span class="ico"><i class="dot"></i></span><b>Clic corto</b><em>pausa</em></div></div>
+<div id="s5" class="row0 clip" data-start="28.340" data-duration="2.760" data-track-index="1" style="top:268px;left:80px;right:150px"><span class="pill"><i class="num">5</i>Potencia</span></div>
+<div id="c-pot" class="card clip" data-start="31.120" data-duration="7.330" data-track-index="1" style="top:250px"><div class="step"><i class="num">5</i>Potencia</div><div class="cells"><div class="cell"><div class="hl" id="hp"></div><div class="sym" id="sp">+</div><div class="ct" id="cp"><b>Lado derecho</b><em>sube la potencia</em></div></div><div class="cell"><div class="hl" id="hm"></div><div class="sym" id="sm">−</div><div class="ct" id="cm"><b>Lado izquierdo</b><em>baja la potencia</em></div></div></div></div>
+<div id="c-res" class="card lime clip" data-start="39.250" data-duration="4.240" data-track-index="1" style="top:250px"><div class="step">Para entrenar</div><div class="title">Modo resistencia</div><div class="sub">Cuesta más mover las piernas</div></div>
+<div id="c-z1" class="card clip" data-start="44.460" data-duration="4.000" data-track-index="1" style="top:250px"><div class="step">DNSYS Z1 · exoesqueleto de rodilla</div><div class="title">Compatible con <span class="chip">Z1</span></div></div>
+<div id="endcard" class="end clip" data-start="56.960" data-duration="3.040" data-track-index="2" style=""><img id="end-logo" src="assets/logos/exomov-logo-blanco.png" alt="ExoMov" /><div id="end-claim">Libertad de movimiento</div><div id="end-web">exomov.com</div></div>
+      </div>
+      <script>
+        const gtl = gsap.timeline({ paused: true });
+        gtl.fromTo("#hk0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.000);
+gtl.fromTo("#hks", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.420);
+gtl.fromTo("#s1 .pill", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.050);
+gtl.to("#s1 .pill", { opacity: 0, duration: 0.18, ease: "power2.in" }, 6.430);
+gtl.fromTo("#s2 .pill", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 6.740);
+gtl.to("#s2 .pill", { opacity: 0, duration: 0.18, ease: "power2.in" }, 14.020);
+gtl.fromTo("#s3 .pill", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 14.280);
+gtl.to("#s3 .pill", { opacity: 0, duration: 0.18, ease: "power2.in" }, 16.050);
+gtl.fromTo("#c-bot", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 20.660);
+gtl.to("#c-bot", { opacity: 0, duration: 0.18, ease: "power2.in" }, 28.010);
+gtl.fromTo("#r0", { opacity: 0.55 }, { opacity: 1, duration: 0.16, ease: "none" }, 22.370);
+gtl.fromTo("#h0", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power3.out" }, 22.370);
+gtl.fromTo("#r0 b, #r0 em", { color: "#F6F6F1" }, { color: "#121311", duration: 0.16, ease: "none" }, 22.370);
+gtl.fromTo("#r0 .ico i", { backgroundColor: "#F6F6F1" }, { backgroundColor: "#121311", duration: 0.16, ease: "none" }, 22.370);
+gtl.to("#h0", { opacity: 0, duration: 0.16, ease: "none" }, 24.080);
+gtl.to("#r0 b, #r0 em", { color: "#F6F6F1", duration: 0.16, ease: "none" }, 24.080);
+gtl.to("#r0 .ico i", { backgroundColor: "#F6F6F1", duration: 0.16, ease: "none" }, 24.080);
+gtl.fromTo("#r1", { opacity: 0.55 }, { opacity: 1, duration: 0.16, ease: "none" }, 24.080);
+gtl.fromTo("#h1", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power3.out" }, 24.080);
+gtl.fromTo("#r1 b, #r1 em", { color: "#F6F6F1" }, { color: "#121311", duration: 0.16, ease: "none" }, 24.080);
+gtl.fromTo("#r1 .ico i", { backgroundColor: "#F6F6F1" }, { backgroundColor: "#121311", duration: 0.16, ease: "none" }, 24.080);
+gtl.to("#h1", { opacity: 0, duration: 0.16, ease: "none" }, 26.110);
+gtl.to("#r1 b, #r1 em", { color: "#F6F6F1", duration: 0.16, ease: "none" }, 26.110);
+gtl.to("#r1 .ico i", { backgroundColor: "#F6F6F1", duration: 0.16, ease: "none" }, 26.110);
+gtl.fromTo("#r2", { opacity: 0.55 }, { opacity: 1, duration: 0.16, ease: "none" }, 26.110);
+gtl.fromTo("#h2", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power3.out" }, 26.110);
+gtl.fromTo("#r2 b, #r2 em", { color: "#F6F6F1" }, { color: "#121311", duration: 0.16, ease: "none" }, 26.110);
+gtl.fromTo("#r2 .ico i", { backgroundColor: "#F6F6F1" }, { backgroundColor: "#121311", duration: 0.16, ease: "none" }, 26.110);
+gtl.fromTo("#s5 .pill", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 28.340);
+gtl.to("#s5 .pill", { opacity: 0, duration: 0.18, ease: "power2.in" }, 30.920);
+gtl.fromTo("#c-pot", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 31.120);
+gtl.to("#c-pot", { opacity: 0, duration: 0.18, ease: "power2.in" }, 38.270);
+gtl.fromTo("#hp", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power3.out" }, 33.410);
+gtl.fromTo("#sp, #cp b, #cp em", { color: "#F6F6F1" }, { color: "#121311", duration: 0.18, ease: "none" }, 33.410);
+gtl.fromTo("#hm", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power3.out" }, 36.380);
+gtl.fromTo("#sm, #cm b, #cm em", { color: "#F6F6F1" }, { color: "#121311", duration: 0.18, ease: "none" }, 36.380);
+gtl.to("#hp", { opacity: 0, duration: 0.18, ease: "none" }, 36.380);
+gtl.to("#sp, #cp b, #cp em", { color: "#F6F6F1", duration: 0.18, ease: "none" }, 36.380);
+gtl.fromTo("#c-res", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 39.250);
+gtl.to("#c-res", { opacity: 0, duration: 0.18, ease: "power2.in" }, 43.310);
+gtl.fromTo("#c-z1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 44.460);
+gtl.to("#c-z1", { opacity: 0, duration: 0.18, ease: "power2.in" }, 48.280);
+gtl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power2.out" }, 56.960);
+gtl.fromTo("#end-logo", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 57.050);
+gtl.fromTo("#end-claim", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 57.220);
+gtl.fromTo("#end-web", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 57.360);
+        window.__timelines["graphics"] = gtl;
+      </script>
+    </template>
+  </body>
+</html>

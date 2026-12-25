@@ -64,3 +64,21 @@ Gancho: **ASÍ SE PONE** · colocación acelerada ×8 (9988).
 ---
 
 Notas: sin cifras, precio ni afirmaciones médicas; «sanas / deportistas» es lo que dice el presentador. Texto: «DNSYS X1» como lo escribes tú (el presentador dice «Densis»). Cada versión usa un orden y un gancho distintos, no solo el título.
+
+---
+
+## Montado el 25-12-2026: qué cambió respecto al storyboard
+
+- **Botón (las tres):** los detalles son IMG_9995, 9993 y 9994. IMG_9996 enseña el botón «+», así que está en la escena de potencia.
+- **Más primeros planos:** se añadieron IMG_9990 (rueda de ajuste) e IMG_9991 (velcro).
+- **V2, «PEDALEA»:** no hay ninguna toma en bicicleta; bajo esa palabra se ve el motor de cadera. Con 5 segundos pedaleando se cambia.
+- **V2:** incluye también la frase del velcro y las tallas.
+- **V3, gancho:** la colocación acelerada son dos planos (cadera ×11 y rodilla ×5) en vez de uno.
+- **Potencia:** la voz dice que no tiene modos de funcionamiento y después nombra el modo resistencia; el rótulo dice «Sin modos · solo potencia» solo en las escenas donde se habla de potencia.
+- **Sonido:** música y efectos propios, sin derechos de terceros. La voz queda siempre por encima.
+
+| Versión | Archivo |
+|---|---|
+| 1 · Sorpresa de tamaño | FINAL_V1_todo_cabe_aqui.mp4 |
+| 2 · Para deportistas | FINAL_V2_deportistas.mp4 |
+| 3 · Paso a paso | FINAL_V3_asi_se_pone.mp4 |
