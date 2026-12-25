@@ -74,7 +74,7 @@ Notas: sin cifras, precio ni afirmaciones médicas; «sanas / deportistas» es l
 - **V2, «PEDALEA»:** no hay ninguna toma en bicicleta; bajo esa palabra se ve el motor de cadera. Con 5 segundos pedaleando se cambia.
 - **V2:** incluye también la frase del velcro y las tallas.
 - **V3, gancho:** la colocación acelerada son dos planos (cadera ×11 y rodilla ×5) en vez de uno.
-- **Potencia:** la voz dice que no tiene modos de funcionamiento y después nombra el modo resistencia; el rótulo dice «Sin modos · solo potencia» solo en las escenas donde se habla de potencia.
+- **Potencia:** la voz dice que no tiene modos de funcionamiento y después nombra el modo resistencia. Para que el rótulo no se contradiga, cada versión lleva uno distinto: V1 «Sin modos · solo potencia», V2 «Más o menos potencia» y V3 «5 · Potencia».
 - **Sonido:** música y efectos propios, sin derechos de terceros. La voz queda siempre por encima.
 
 | Versión | Archivo |
