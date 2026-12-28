@@ -1,5 +1,6 @@
 """DNSYS X1 en 60 segundos · montaje de cada versión (1080x1920, 30 fps, 60 s).
-  python dn_montaje.py V1 plan|media|audio     (plan: tiempos · media: base.mp4 · audio: voz colocada al sample)"""
+  python dn_montaje.py V1|V2|V3|V4 plan|media|audio|musica
+(plan: tiempos · media: base.mp4 · audio: voz colocada al sample · musica: sube la pista en los tramos sin voz → musica_mezcla.wav)"""
 import json, os, subprocess, sys, wave
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -17,11 +18,14 @@ def plan():
             t_voice = t
             for ph in sc["ph"]:
                 t += sc.get("pausa", {}).get(ph, 0)                               # respiro extra antes de una frase
-                for s, a, b in PH[ph][0]:
+                for i, (s, a, b) in enumerate(PH[ph][0]):
+                    t += sc.get("pausa", {}).get(f"{ph}#{i}", 0)                  # o antes de un trozo de la frase: deja respirar el plano detalle
                     segs.append({"ph": ph, "src": s, "a": a, "b": b, "t0": round(t, 4)}); t += b - a + INNER
                 t += 0.04
             t -= INNER + 0.04
             start = 0.0 if k == 0 else t_voice - JCUT
+        elif "beats" in sc:                                                       # tramo sin voz entre frases, medido en golpes de la música
+            start, t = BEAT * sc["beats"][0], BEAT * sc["beats"][1]
         else:
             start = t + 0.12                                                      # montaje sin voz
         scenes.append({"n": sc["n"], "start": round(start, 4), "ph": sc["ph"]})
@@ -53,7 +57,7 @@ def plan():
                     act = [s for s in segs if fr(s["t0"] - JCUT) <= q][-1]
                     nxt = [fr(s["t0"] - JCUT) for s in segs if fr(s["t0"] - JCUT) > q and s["ph"] in sc["ph"]]
                     e = min([g] + nxt)
-                    pieces.append({"scene": sc["n"], "src": act["src"], "in": round(act["a"] + q / FPS - act["t0"], 4), "sp": 1, "f": q, "n": e - q, "kind": "P" if act["src"] in P_SRC else "C"})
+                    pieces.append({"scene": sc["n"], "src": act["src"], "in": round(act["a"] + q / FPS - act["t0"], 4), "sp": 1, "f": q, "n": e - q, "kind": "P" if act["src"] in P_SRC else "C", **({"crop": crop[0]} if crop else {})})
                     q = e
             f = g
         assert f == f1, (sc["n"], f, f1)
@@ -65,8 +69,10 @@ def plan():
 
 def enc(p, out):
     sp = p["sp"]; n = p["n"]; blur = f"tmix=frames={int(round(sp)) | 1}," if sp > 3 else ""             # cámara rápida con obturador de 180°
-    z, fx, fy = p.get("crop") or (1, .5, .5)
-    vf = f"{blur}setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={2 * round(540 * z)}:{2 * round(960 * z)}:flags=lanczos,crop=1080:1920:(iw-1080)*{fx}:(ih-1920)*{fy},setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.2"
+    z, fx, fy, *hasta = p.get("crop") or (1, .5, .5)
+    if hasta: fx, fy = (f"({a}+({b - a:.4f})*(0.5-0.5*cos(PI*min(n/{max(n - 1, 1)}\\,1))))" for a, b in ((fx, hasta[0]), (fy, hasta[1])))      # encuadre que acompaña a la pieza
+    nitidez = "unsharp=5:5:0.45:5:5:0," if z >= 1.3 else ""                         # recupera definición en los planos detalle ampliados
+    vf = f"{blur}setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={2 * round(540 * z)}:{2 * round(960 * z)}:flags=lanczos,crop=1080:1920:(iw-1080)*{fx}:(ih-1920)*{fy},{nitidez}setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.2"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-threads", "2", "-ss", f"{max(p['in'], 0):.3f}", "-t", f"{n / FPS * sp + 0.3:.3f}", "-i", SRC[p["src"]], "-an", "-vf", vf,
                     "-frames:v", str(n), "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-threads", "2", out], check=True)
 
@@ -110,4 +116,15 @@ def audio():
     print(V, "voz ok")
 
 
-for m in sys.argv[2:]: {"plan": plan, "media": media, "audio": audio}[m]()
+def musica(db=7.0):
+    """La mezcla deja la música 12 dB bajo la voz: en las escenas sin voz (caja abriéndose, final corriendo) se sube para que no se caiga la energía."""
+    pl = json.load(open(f"{W}/plan.json")); w = wave.open(f"{W}/musica.wav"); sr, ch = w.getframerate(), w.getnchannels(); assert w.getsampwidth() == 2
+    x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, ch); t = np.arange(len(x)) / sr; g = np.zeros(len(x))
+    for sc in pl["scenes"]:
+        if not sc["ph"]: g = np.maximum(g, np.interp(t, [sc["start"] - .06, sc["start"], sc["end"] - .05, sc["end"] + .15], [0, 1, 1, 0]))
+    x *= (10 ** (g * db / 20))[:, None]; x *= min(1, 32000 / np.abs(x).max())
+    o = wave.open(f"{W}/musica_mezcla.wav", "wb"); o.setnchannels(ch); o.setsampwidth(2); o.setframerate(sr); o.writeframes(x.round().astype(np.int16).tobytes()); o.close()
+    print(V, "música ok")
+
+
+for m in sys.argv[2:]: {"plan": plan, "media": media, "audio": audio, "musica": musica}[m]()

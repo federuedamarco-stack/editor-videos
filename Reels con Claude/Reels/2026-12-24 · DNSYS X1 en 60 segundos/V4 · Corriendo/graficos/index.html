@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #121311; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #zoom { position: absolute; inset: 0; transform-origin: 50% 45%; }
+      #base { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .layer { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60.0" data-width="1080" data-height="1920">
+      <div id="zoom"><video id="base" class="clip" src="assets/base.mp4" muted playsinline data-start="0" data-duration="60.0" data-track-index="0"></video></div>
+      <div id="captions-host" class="layer" data-composition-id="captions" data-composition-src="compositions/captions.html" data-track-kind="captions" data-start="0" data-duration="60.0" data-track-index="2" data-width="1080" data-height="1920"></div>
+      <div id="graphics-host" class="layer" data-composition-id="graphics" data-composition-src="compositions/graphics.html" data-start="0" data-duration="60.0" data-track-index="3" data-width="1080" data-height="1920"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0000, duration: 2.665, ease: "none", immediateRender: true }, 0.000);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 2.655);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0093, duration: 0.465, ease: "none", immediateRender: false }, 2.655);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 3.121);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0087, duration: 0.431, ease: "none", immediateRender: false }, 3.121);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 3.555);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0087, duration: 0.431, ease: "none", immediateRender: false }, 3.555);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 3.988);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0093, duration: 0.465, ease: "none", immediateRender: false }, 3.988);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 4.455);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0087, duration: 0.431, ease: "none", immediateRender: false }, 4.455);
+      tl.set("#zoom", { scale: 1.0087, transformOrigin: "50% 45%" }, 4.888);
+      tl.fromTo("#zoom", { scale: 1.0087 }, { scale: 1.0220, duration: 0.665, ease: "none", immediateRender: false }, 4.888);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 5.555);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0117, duration: 1.065, ease: "none", immediateRender: false }, 5.555);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 6.621);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0143, duration: 1.298, ease: "none", immediateRender: false }, 6.621);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 7.921);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0300, duration: 1.498, ease: "none", immediateRender: false }, 7.921);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 9.421);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0264, duration: 2.398, ease: "none", immediateRender: false }, 9.421);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 11.821);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0187, duration: 0.931, ease: "none", immediateRender: false }, 11.821);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 12.755);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0187, duration: 0.931, ease: "none", immediateRender: false }, 12.755);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 13.688);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0121, duration: 1.098, ease: "none", immediateRender: false }, 13.688);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 14.788);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0153, duration: 0.765, ease: "none", immediateRender: false }, 14.788);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 15.555);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0121, duration: 1.098, ease: "none", immediateRender: false }, 15.555);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 16.655);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0167, duration: 0.831, ease: "none", immediateRender: false }, 16.655);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 17.488);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0233, duration: 1.165, ease: "none", immediateRender: false }, 17.488);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 18.655);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0187, duration: 0.931, ease: "none", immediateRender: false }, 18.655);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 19.588);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0106, duration: 0.965, ease: "none", immediateRender: false }, 19.588);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 20.555);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0233, duration: 1.165, ease: "none", immediateRender: false }, 20.555);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 21.721);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0293, duration: 1.465, ease: "none", immediateRender: false }, 21.721);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 23.188);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0088, duration: 0.798, ease: "none", immediateRender: false }, 23.188);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 23.988);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0293, duration: 1.465, ease: "none", immediateRender: false }, 23.988);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 25.455);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0380, duration: 1.898, ease: "none", immediateRender: false }, 25.455);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 27.355);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0160, duration: 0.798, ease: "none", immediateRender: false }, 27.355);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 28.155);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0247, duration: 1.231, ease: "none", immediateRender: false }, 28.155);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 29.388);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0227, duration: 1.131, ease: "none", immediateRender: false }, 29.388);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 30.521);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0227, duration: 1.131, ease: "none", immediateRender: false }, 30.521);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 31.655);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0081, duration: 0.731, ease: "none", immediateRender: false }, 31.655);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 32.388);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0233, duration: 1.165, ease: "none", immediateRender: false }, 32.388);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 33.555);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0253, duration: 1.265, ease: "none", immediateRender: false }, 33.555);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 34.821);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0081, duration: 0.731, ease: "none", immediateRender: false }, 34.821);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 35.555);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0433, duration: 2.165, ease: "none", immediateRender: false }, 35.555);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 37.721);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0220, duration: 1.998, ease: "none", immediateRender: false }, 37.721);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 39.721);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0227, duration: 1.131, ease: "none", immediateRender: false }, 39.721);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 40.855);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0393, duration: 1.965, ease: "none", immediateRender: false }, 40.855);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 42.821);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0187, duration: 1.698, ease: "none", immediateRender: false }, 42.821);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 44.521);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0453, duration: 2.265, ease: "none", immediateRender: false }, 44.521);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 46.788);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0207, duration: 1.031, ease: "none", immediateRender: false }, 46.788);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 47.821);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0282, duration: 2.565, ease: "none", immediateRender: false }, 47.821);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 50.388);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0240, duration: 1.198, ease: "none", immediateRender: false }, 50.388);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 51.588);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0187, duration: 0.931, ease: "none", immediateRender: false }, 51.588);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 52.521);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0240, duration: 1.198, ease: "none", immediateRender: false }, 52.521);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 53.721);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0127, duration: 0.631, ease: "none", immediateRender: false }, 53.721);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 38%" }, 54.355);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0106, duration: 0.965, ease: "none", immediateRender: false }, 54.355);
+      tl.set("#zoom", { scale: 1.0000, transformOrigin: "50% 45%" }, 55.321);
+      tl.fromTo("#zoom", { scale: 1.0000 }, { scale: 1.0333, duration: 1.665, ease: "none", immediateRender: false }, 55.321);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

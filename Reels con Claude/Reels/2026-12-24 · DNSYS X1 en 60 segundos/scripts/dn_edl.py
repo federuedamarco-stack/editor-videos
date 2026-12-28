@@ -1,4 +1,4 @@
-"""DNSYS X1 en 60 segundos · datos de montaje de las 3 versiones (frases de voz, subtítulos, planos y gráficos).
+"""DNSYS X1 en 60 segundos · datos de montaje de cada versión (frases de voz, subtítulos, planos y gráficos).
 Todo lo que dice el presentador sale de sus tomas; aquí solo se decide el orden, los cortes y qué se ve encima."""
 import glob
 
@@ -9,6 +9,7 @@ SRC = {"9988": "/mnt/user-data/uploads/f70fb141-0c8e-4222-9843-6c01509a6947/IMG_
        **{n: U(n) for n in ("0001", "0003", "0004", "0007", "0034", "9989", "9990", "9991", "9993", "9994", "9995", "9996", "9998")}}
 SCR = "/tmp/claude-0/s/570087887910/scratchpad/dn"          # wav de 16 kHz y transcripciones con tiempos por palabra
 PROJ = "/home/user/editor-videos/Reels con Claude/Reels/2026-12-24 · DNSYS X1 en 60 segundos"
+SRC["gancho"] = f"{PROJ}/V4 · Corriendo/trabajo/gancho.mp4"                       # arranque de la V4: corredor con el título detrás (lo genera dn_gancho.py)
 FPS, DUR, END_AT = 30, 60.0, 57.0
 LEAD, INNER, JCUT = 0.30, 0.08, 0.05                          # primera frase · aire dentro de una frase cortada · la imagen entra antes que la voz
 
@@ -33,6 +34,8 @@ PH = {
     "sanas":     ([("0001", 1.86, 8.88)], "Este equipo está|pensado para|personas que están|*sanas*|es decir|aquellos que son|*deportistas*|o lo han sido|y que quieren seguir|aguantando|su *ritmo*"),
     "sanas_c":   ([("0001", 1.86, 6.33)], "Este equipo está|pensado para|personas que están|*sanas*|es decir|aquellos que son|*deportistas*"),
     "usar":      ([("0001", 9.37, 12.02)], "Se puede usar|*andando*|*corriendo*|o incluso en|*bicicleta*"),
+    "ligero_c":  ([("9988", 6.30, 7.92)], "Como veis es|un exoesqueleto|*ligero*"),
+    "solo_pot":  ([("9998", 4.10, 6.16)], "simplemente tiene|más o menos *potencia*"),
 }
 FIX = {"densis": "DNSYS", "densis,": "DNSYS"}                                     # whisper no conoce la marca
 
@@ -93,4 +96,40 @@ VERS = {
             {"n": "montaje", "ph": [], "v": [("0004", 0.35, None, 1)]},
         ]},
 }
+
+
+def Z(z, cx, cy, sx=.5, sy=.42):                                                  # plano detalle: el punto (cx, cy) de la toma cae en el punto (sx, sy) de la pantalla, con ampliación z
+    m = 1 - 1 / z; c = lambda v: round(max(0., min(1., v)), 4)
+    return (z, c((cx - sx / z) / m), c((cy - sy / z) / m))
+
+
+def Zm(z, a, b, sx=.5, sy=.42):                                                   # igual, pero el encuadre viaja del punto a al punto b durante el plano
+    return Z(z, *a, sx, sy) + Z(z, *b, sx, sy)[1:]
+
+
+# V4 (guion del usuario): corriendo con el título grande → la caja abriéndose a cortes → cómo se pone, y cada cosa que nombra corta a su plano detalle
+VERS["V4"] = {
+    "dir": "V4 · Corriendo", "bars": 32, "style": "garage", "seed": 4, "key": -2, "hook": ("DNSYS X1", "EN 60 SEGUNDOS"),
+    "scenes": [
+        {"n": "gancho", "ph": ["intro"], "v": [("gancho", 0, None, 1)]},
+        {"n": "caja", "ph": [], "beats": (6, 11), "v": [("0034", 0.05, "beat:7", 1, (1.27, .5, 1.0)), ("0034", 0.40, "beat:8", 1, Zm(1.9, (.42, .72), (.53, .77))), ("0034", 2.02, "beat:9", 1, Z(1.35, .50, .62)), ("0034", 2.38, "beat:10", 1, (1.27, 1.0, 1.0)),
+                                                      ("0034", 2.86, None, 0.62, Z(1.7, .55, .68))]},
+        {"n": "ligero", "ph": ["ligero_c", "volumen"], "gap": 0.05, "v": [("0034", 3.13, "ligero_c@6.96", 0.62, Z(1.7, .55, .68)), (S, 0, "volumen@11.82", 1), (S, 0, None, 1, Z(2.05, .38, .765, .5, .5))]},
+        {"n": "cadera", "ph": ["rapido", "velcro"], "gap": 0.25, "pausa": {"velcro": 0.12},
+         "v": [(S, 0, "rapido@17.32", 1), ("9993", 0.12, "velcro@19.91", 1, Z(1.75, .58, .66)), ("9991", 1.95, "velcro@22.58", 1, Z(1.5, .60, .58)),
+               (S, 0, "velcro@23.66", 1), ("9991", 4.35, None, 1, Z(1.5, .50, .60))]},
+        {"n": "anclajes", "ph": ["anclajes", "ruedas"], "gap": 0.44, "pausa": {"anclajes#2": 0.12, "ruedas": 0.08},
+         "v": [(S, 0, "anclajes@33.85", 1), ("9993", 5.25, "anclajes@34.50", 1, Z(1.7, .70, .68)), ("9989", 1.95, "anclajes@36.62", 1, Z(1.5, .40, .52)),
+               ("9989", 14.2, "ruedas@38.22", 1, Z(1.7, .50, .54)), (S, 0, "ruedas@39.18", 1), ("9989", 7.5, "ruedas@40.33", 1, Z(1.7, .45, .57)), ("9990", 2.9, None, 1, Z(1.9, .48, .58))]},
+        {"n": "boton", "ph": ["espalda", "encender", "play", "pausa"], "gap": 0.25, "v": [(S, 0, "espalda@3.30", 1), ("9993", 3.5, "encender@1.83", 1, Z(1.8, .38, .60)), (S, 0, "play@4.83", 1, Z(1.6, .62, .64)),
+                                                                                        (S, 0, "play@5.64", 1, Z(1.9, .64, .66)), ("0003", 1.38, "pausa@7.24", 1, Zm(1.75, (.74, .57), (.62, .59))),        # play: arranca a andar
+                                                                                        (S, 0, "pausa@8.36", 1, Z(1.6, .62, .66)), ("0003", 0.25, None, 1, Z(1.75, .76, .58))]},                             # pausa: parado
+        {"n": "potencia", "ph": ["mas", "menos"], "gap": 0.25, "v": [(S, 0, "mas@7.22", 1), ("9996", 5.9, "mas@8.56", 1, Z(1.6, .42, .64)), ("9996", 7.6, "menos@10.06", 1, Z(2.1, .40, .66)),
+                                                                   (S, 0, "menos@10.78", 1), ("9993", 0.70, None, 0.5, Zm(1.7, (.56, .65), (.29, .70)))]},
+        {"n": "resistencia", "ph": ["resist"], "gap": 0.2, "v": [(S, 0, "resist@14.98", 1), ("0002", 15.25, "resist@16.10", 1, Z(2.0, .45, .50)), ("0002", 0.55, None, 1, Z(1.5, .55, .72))]},
+        {"n": "z1", "ph": ["z1"], "gap": 0.25, "v": [(S, 0, "z1@4.16", 1), (S, 0, "z1@6.40", 1, Z(2.1, .44, .70)), (S, 0, None, 1, Z(1.25, .45, .70, .5, .6))]},
+        {"n": "para quien", "ph": ["sanas_c", "usar"], "gap": 0.25, "pausa": {"usar": 0.1}, "v": [(S, 0, "sanas_c@4.42", 1), (S, 0, "sanas_c@5.62", 1, Z(1.3, .50, .52, .5, .42)), ("0002", 2.95, "usar@9.37", 1), ("0004", 0.22, "usar@10.56", 1, Z(1.1, .50, .45)),
+                                                                        ("0002", 19.52, "usar@11.22", 1, Z(1.6, .52, .55)), (S, 0, None, 1)]},
+        {"n": "final", "ph": [], "v": [("0002", 4.2, None, 1)]},
+    ]}
 P_SRC = {"9988", "0001", "0007", "9995", "9998"}                                   # tomas con el presentador hablando a cámara
