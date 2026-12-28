@@ -1,5 +1,6 @@
 """DNSYS X1 · V4 «Corriendo» · proyecto HyperFrames (1080x1920): subtítulos, bloques de cada plano detalle y cierre + sfx.json.
-  python dn_graficos_v4.py
+  python dn_graficos_v4.py             → pantalla final con el logo de siempre
+  NAVIDAD=1 python dn_graficos_v4.py   → la misma pantalla final, con el gorro de Navidad en el logo
 Sistema: cuando habla a cámara, subtítulo cerca de su cara (nunca encima); cuando nombra una pieza, corte a su plano detalle y un bloque debajo:
 contexto en tinta y la palabra clave en lima, que entra justo cuando la dice. El título del arranque va dentro del vídeo base (dn_gancho.py)."""
 import html, json, os, re, shutil, wave
@@ -15,6 +16,10 @@ ESTILO = f"{PROJ}/../../Mi estilo"
 for a, b in ((f"{ESTILO}/tipografias/bebas-neue-400.woff2", "fonts"), (f"{ESTILO}/tipografias/figtree-700.woff2", "fonts"), (f"{ESTILO}/tipografias/figtree-800.woff2", "fonts"), (f"{PROJ}/{VERS['V3']['dir']}/graficos/assets/gsap.min.js", "")):
     if not os.path.isfile(f"{G}/assets/{b}/{os.path.basename(a)}"): shutil.copy(a, f"{G}/assets/{b}")
 if not os.path.isdir(f"{G}/assets/logos"): shutil.copytree(f"{PROJ}/{VERS['V3']['dir']}/graficos/assets/logos", f"{G}/assets/logos")
+
+# el logo con gorro es 50 px más alto solo por arriba: subiéndolo esos 50 px, la palabra EXOMOV, el lema y la web quedan justo donde estaban
+LOGO, LOGO_Y = ("exomov-logo-blanco-gorro-navidad.png", -106) if os.environ.get("NAVIDAD") else ("exomov-logo-blanco.png", -56)
+shutil.copy(f"{ESTILO}/logos/{LOGO}", f"{G}/assets/logos/{LOGO}")
 
 INK, LIME, PAPER, BORDER = "#121311", "#BEBD39", "#F6F6F1", "#3A3B35"
 FONTS = """
@@ -194,7 +199,7 @@ sfx("impact", b * 6, -20); [sfx("uiclick", b * k, -21, 0.3) for k in (7, 8, 10)]
 sfx("riser", END_AT - 2.3, -27, 2.25); sfx("impact", END_AT, -17)
 
 # cierre
-H.append(f'<div id="endcard" class="end clip" data-start="{f3(END_AT - 0.04)}" data-duration="{f3(DUR - END_AT + 0.04)}" data-track-index="3"><img id="end-logo" src="assets/logos/exomov-logo-blanco.png" alt="ExoMov" /><div id="end-claim">Libertad de movimiento</div><div id="end-web">exomov.com</div></div>')
+H.append(f'<div id="endcard" class="end clip" data-start="{f3(END_AT - 0.04)}" data-duration="{f3(DUR - END_AT + 0.04)}" data-track-index="3"><img id="end-logo" src="assets/logos/{LOGO}" alt="ExoMov" /><div id="end-claim">Libertad de movimiento</div><div id="end-web">exomov.com</div></div>')
 J += [f'gtl.fromTo("#endcard", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.16, ease: "power2.out" }}, {f3(END_AT - 0.04)});', f'gtl.fromTo("#end-logo", {{ opacity: 0, y: 26 }}, {{ opacity: 1, y: 0, duration: 0.4, {IN} }}, {f3(END_AT + 0.05)});',
       f'gtl.fromTo("#end-claim", {{ opacity: 0, y: 22 }}, {{ opacity: 1, y: 0, duration: 0.36, {IN} }}, {f3(END_AT + 0.22)});', f'gtl.fromTo("#end-web", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.34, {IN} }}, {f3(END_AT + 0.36)});']
 
@@ -208,7 +213,7 @@ graphics = comp("graphics", f"""
         #graphics-root .h .dot + .dot {{ margin-left: -4px; }}
         #graphics-root .l {{ display: inline-block; background: {LIME}; border-radius: 24px; color: {INK}; line-height: .86; padding: 24px 34px 8px; white-space: nowrap; }}
         #graphics-root .end {{ position: absolute; inset: 0; background: {INK}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding-bottom: 120px; text-transform: none; }}
-        #end-logo {{ width: 640px; height: auto; margin-top: -56px; }}
+        #end-logo {{ width: 640px; height: auto; margin-top: {LOGO_Y}px; }}
         #end-claim {{ max-width: 700px; font-size: 112px; line-height: .95; letter-spacing: .01em; text-transform: uppercase; color: {PAPER}; text-align: center; }}
         #end-web {{ font-family: "Figtree", sans-serif; font-weight: 700; font-size: 44px; color: {LIME}; letter-spacing: .01em; }}""", H, J, "gtl")
 
