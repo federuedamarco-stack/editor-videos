@@ -1,5 +1,5 @@
 """DNSYS X1 en 60 segundos · montaje de cada versión (1080x1920, 30 fps, 60 s).
-  python dn_montaje.py V1|V2|V3|V4 plan|media|audio|musica
+  python dn_montaje.py V1|V2|V3|V4|V5 plan|media|audio|musica
 (plan: tiempos · media: base.mp4 · audio: voz colocada al sample · musica: sube la pista en los tramos sin voz → musica_mezcla.wav)"""
 import json, os, subprocess, sys, wave
 from concurrent.futures import ThreadPoolExecutor
@@ -23,7 +23,7 @@ def plan():
                     segs.append({"ph": ph, "src": s, "a": a, "b": b, "t0": round(t, 4)}); t += b - a + INNER
                 t += 0.04
             t -= INNER + 0.04
-            start = 0.0 if k == 0 else t_voice - JCUT
+            start = 0.0 if k == 0 else t_voice - JCUT - sc.get("antes", 0)        # «antes»: la imagen de la escena entra un poco antes que su frase
         elif "beats" in sc:                                                       # tramo sin voz entre frases, medido en golpes de la música
             start, t = BEAT * sc["beats"][0], BEAT * sc["beats"][1]
         else:
@@ -50,7 +50,7 @@ def plan():
             else: g = f0 + int(round((f1 - f0) * until)) if not pieces or pieces[-1]["scene"] != sc["n"] else f + int(round((f1 - f0) * until))
             g = min(g, f1)
             if src != "sync":
-                pieces.append({"scene": sc["n"], "src": src, "in": a, "sp": sp, "f": f, "n": g - f, "kind": "P" if src in P_SRC and sp < 3 else "C", **({"crop": crop[0]} if crop else {})})
+                pieces.append({"scene": sc["n"], "src": src, "in": a, "sp": sp, "f": f, "n": g - f, "kind": "P" if src in P_SRC and sp < 3 else "C", **({"crop": crop[0]} if crop else {}), **({"luz": crop[1]} if len(crop) > 1 else {})})
             else:                                                                 # plano sincronizado con la voz; si la frase está cortada, salta con ella
                 q = f
                 while q < g:
@@ -72,14 +72,15 @@ def enc(p, out):
     z, fx, fy, *hasta = p.get("crop") or (1, .5, .5)
     if hasta: fx, fy = (f"({a}+({b - a:.4f})*(0.5-0.5*cos(PI*min(n/{max(n - 1, 1)}\\,1))))" for a, b in ((fx, hasta[0]), (fy, hasta[1])))      # encuadre que acompaña a la pieza
     nitidez = "unsharp=5:5:0.45:5:5:0," if z >= 1.3 else ""                         # recupera definición en los planos detalle ampliados
-    vf = f"{blur}setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={2 * round(540 * z)}:{2 * round(960 * z)}:flags=lanczos,crop=1080:1920:(iw-1080)*{fx}:(ih-1920)*{fy},{nitidez}setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.2"
+    luz = f"curves=master='{p['luz']}'," if p.get("luz") else ""                    # abre las sombras de un plano oscuro
+    vf = f"{blur}setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={2 * round(540 * z)}:{2 * round(960 * z)}:flags=lanczos,crop=1080:1920:(iw-1080)*{fx}:(ih-1920)*{fy},{nitidez}{luz}setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.2"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-threads", "2", "-ss", f"{max(p['in'], 0):.3f}", "-t", f"{n / FPS * sp + 0.3:.3f}", "-i", SRC[p["src"]], "-an", "-vf", vf,
                     "-frames:v", str(n), "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-threads", "2", out], check=True)
 
 
 def media():
     pl = json.load(open(f"{W}/plan.json"))
-    outs = [f"{W}/piezas/{p['src']}_{round(p['in'] * 1000)}_{p['n']}_{p['sp']}{'_z' + '-'.join(map(str, p['crop'])) if p.get('crop') else ''}.mp4" for p in pl["pieces"]]     # el nombre lleva los parámetros: solo se recodifica lo que cambia
+    outs = [f"{W}/piezas/{p['src']}_{round(p['in'] * 1000)}_{p['n']}_{p['sp']}{'_z' + '-'.join(map(str, p['crop'])) if p.get('crop') else ''}{'_luz' if p.get('luz') else ''}.mp4" for p in pl["pieces"]]     # el nombre lleva los parámetros: solo se recodifica lo que cambia
     keep = {os.path.basename(o) for o in outs}
     for f in os.listdir(W + "/piezas"):
         if f not in keep: os.remove(f"{W}/piezas/{f}")
